@@ -1,0 +1,26 @@
+@startuml state_diagram_project
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+
+title Диаграмма состояний объекта Project (UC-02, UC-03, UC-04, UC-05)
+
+hide empty description
+
+state "Запланирован\nPLANNED" as PLANNED
+state "Активен\nACTIVE" as ACTIVE
+state "Завершён\nCOMPLETED" as COMPLETED
+
+[*] --> PLANNED : createProject(name, startDate, endDate)
+PLANNED --> ACTIVE : start()
+ACTIVE --> ACTIVE : addAssignment(assignment) [назначение сотрудника]
+ACTIVE --> COMPLETED : complete()
+COMPLETED --> [*]
+
+note right of ACTIVE
+  Пока проект активен, для него выполняются
+  UC-04 «Назначить научного сотрудника на проект»
+  и UC-05 «Завершить проект».
+end note
+
+@enduml

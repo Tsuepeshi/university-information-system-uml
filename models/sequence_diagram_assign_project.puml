@@ -1,0 +1,44 @@
+@startuml sequence_diagram_assign_project
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign center
+autonumber
+
+title Диаграмма последовательностей: UC-04 «Назначить научного сотрудника на проект»
+
+actor "Декан" as Dean
+boundary "Университетская\nинформационная система" as UI
+participant ":University" as Univ
+participant ":ResearchEmployee" as RE
+participant ":Project" as Proj
+participant ":ProjectAssignment" as PA
+
+Dean -> Univ : findEmployeeBySsn(ssn)
+activate Univ
+Univ --> Dean : researcher: Employee
+deactivate Univ
+
+Dean -> Univ : findProjectByName(projectName)
+activate Univ
+Univ --> Dean : project: Project
+deactivate Univ
+
+Dean -> Univ : assignResearchToProject(researcher, project, hours)
+activate Univ
+Univ -> RE : assignToProject(project, hours)
+activate RE
+RE -> PA : <<create>> ProjectAssignment(researcher, project, hours)
+activate PA
+PA --> RE : assignment
+deactivate PA
+RE -> Proj : addAssignment(assignment)
+activate Proj
+Proj --> RE : void
+deactivate Proj
+RE --> Univ : assignment: ProjectAssignment
+deactivate RE
+Univ --> Dean : assignment: ProjectAssignment
+deactivate Univ
+
+@enduml

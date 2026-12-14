@@ -1,0 +1,38 @@
+@startuml activity_diagram_assign_project
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+
+title Диаграмма активностей: UC-04 «Назначить научного сотрудника на проект»
+
+|Декан|
+start
+:Ввести социальный код сотрудника;
+:Ввести название проекта;
+:Ввести количество часов;
+:Вызвать assignResearchToProject(researcher, project, hours);
+
+|Университетская информационная система|
+:Проверить, что сотрудник работает в университете;
+if (сотрудник найден?) then (нет)
+  :Вывести сообщение об ошибке;
+  stop
+else (да)
+endif
+:Проверить, что проект зарегистрирован;
+if (проект найден?) then (нет)
+  :Вывести сообщение об ошибке;
+  stop
+else (да)
+endif
+:Вызвать ResearchEmployee.assignToProject(project, hours);
+:Создать ProjectAssignment(researcher, project, hours);
+:Добавить назначение в ResearchEmployee.assignments;
+:Добавить назначение в Project.assignments через addAssignment(assignment);
+:Сформировать и вывести назначение;
+
+|Декан|
+:Получить подтверждение назначения;
+stop
+
+@enduml

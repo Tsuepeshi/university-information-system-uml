@@ -1,0 +1,39 @@
+@startuml sequence_diagram_assign_course
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign center
+autonumber
+
+title Диаграмма последовательностей: UC-08 «Назначить преподавателя на курс»
+
+actor "Декан" as Dean
+boundary "Университетская\nинформационная система" as UI
+participant ":University" as Univ
+participant ":Lecturer" as Lec
+participant ":Course" as Course
+
+Dean -> Univ : getLecturerBySsn(ssn)
+activate Univ
+Univ --> Dean : lecturer: Lecturer
+deactivate Univ
+
+Dean -> Univ : findCourseById(courseId)
+activate Univ
+Univ --> Dean : course: Course
+deactivate Univ
+
+Dean -> Univ : assignLecturerToCourse(lecturer, course)
+activate Univ
+Univ -> Lec : assignCourse(course)
+activate Lec
+Lec -> Course : addLecturer(this)
+activate Course
+Course --> Lec : void
+deactivate Course
+Lec --> Univ : void
+deactivate Lec
+Univ --> Dean : void
+deactivate Univ
+
+@enduml
