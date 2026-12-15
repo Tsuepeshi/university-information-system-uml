@@ -1,7 +1,10 @@
-@startuml use_case_diagram
+﻿@startuml use_case_diagram
 ' Диаграмма прецедентов — единственная система
 ' «Университетская информационная система».
 ' Акторы — представители научно-педагогического состава.
+' Прецеденты упорядочены по группам акторов:
+'   сверху — только Декан, ниже — Декан + Научный сотрудник,
+'   внизу — общие для всех трёх акторов.
 
 title Диаграмма прецедентов — «Университетская информационная система»
 
@@ -25,39 +28,47 @@ actor "Научный сотрудник" as Researcher
 actor "Преподаватель" as Lecturer
 
 rectangle "Университетская информационная система" {
-  usecase "UC-01\nПросмотреть структуру\nуниверситета" as UC01
+
+  ' --- только Декан ---
   usecase "UC-02\nСоздать проект" as UC02
   usecase "UC-03\nЗапустить проект" as UC03
-  usecase "UC-04\nНазначить научного сотрудника\nна проект" as UC04
   usecase "UC-05\nЗавершить проект" as UC05
-  usecase "UC-06\nПрикрепить научного сотрудника\nк кафедре" as UC06
   usecase "UC-07\nСоздать учебный курс" as UC07
   usecase "UC-08\nНазначить преподавателя\nна курс" as UC08
+  usecase "UC-11\nНазначить декана\nфакультета" as UC11
+
+  ' --- Декан + Научный сотрудник ---
+  usecase "UC-04\nНазначить научного сотрудника\nна проект" as UC04
+  usecase "UC-06\nПрикрепить научного сотрудника\nк кафедре" as UC06
+
+  ' --- общие для всех трёх акторов ---
+  usecase "UC-01\nПросмотреть структуру\nуниверситета" as UC01
   usecase "UC-09\nПросмотреть нагрузку\nпреподавателя" as UC09
   usecase "UC-10\nНайти сотрудника\nпо социальному коду" as UC10
-  usecase "UC-11\nНазначить декана\nфакультета" as UC11
 }
 
-Dean -- UC01
 Dean -- UC02
 Dean -- UC03
-Dean -- UC04
 Dean -- UC05
-Dean -- UC06
 Dean -- UC07
 Dean -- UC08
+Dean -- UC11
+Dean -- UC04
+Dean -- UC06
+Dean -- UC01
 Dean -- UC09
 Dean -- UC10
-Dean -- UC11
 
-Researcher -- UC01
-Researcher -- UC04
-Researcher -- UC06
-Researcher -- UC09
-Researcher -- UC10
+UC04 -- Researcher
+UC06 -- Researcher
+UC01 -- Researcher
+UC09 -- Researcher
+UC10 -- Researcher
 
-Lecturer -- UC01
-Lecturer -- UC09
-Lecturer -- UC10
+' Преподаватель — частный случай научного сотрудника (обобщение актёров),
+' поэтому наследует его прецеденты: UC-01, UC-04, UC-06, UC-09, UC-10.
+Lecturer --|> Researcher
 
 @enduml
+
+

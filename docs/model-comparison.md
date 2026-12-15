@@ -55,8 +55,8 @@
 | `University` ◇— `Course` | агрегация `1` — `0..*` | `List<Course>` | да |
 | `ResearchEmployee` — `Institute` | ассоциация `1..*` — `1..*` | `List<Institute>` + `attachToInstitute` | да |
 | `Lecturer` — `Course` | ассоциация `0..*` — `0..*` | `List<Course>` + `List<Lecturer>` | да |
-| `ResearchEmployee` — `Project` | ассоциация с ассоциативным классом `ProjectAssignment` | `List<ProjectAssignment>` + поля ассоциативного класса | да |
-| `Project` — `ProjectStatus` | зависимость | поле `status` | да |
+| `ResearchEmployee` — `Project` | ассоциация с ассоциативным классом `ProjectAssignment` (на диаграмме показана связями `ResearchEmployee 1 — 0..* ProjectAssignment` и `Project 1 — 0..* ProjectAssignment`) | `List<ProjectAssignment>` + поля ассоциативного класса | да |
+| `Project.status` | значение перечисления `ProjectStatus` | поле `status` | да |
 | `Employee` ← `AdministrativeEmployee`, `ResearchEmployee` | обобщение | `extends Employee` | да |
 | `ResearchEmployee` ← `Lecturer` | обобщение | `extends ResearchEmployee` | да |
 

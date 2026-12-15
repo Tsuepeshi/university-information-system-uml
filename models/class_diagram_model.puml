@@ -10,9 +10,9 @@ skinparam defaultFontName "Segoe UI"
 skinparam classAttributeIconSize 0
 skinparam classFontStyle bold
 skinparam shadowing false
-skinparam linetype polyline
-skinparam nodesep 16
-skinparam ranksep 28
+skinparam linetype ortho
+skinparam nodesep 46
+skinparam ranksep 46
 skinparam class {
   BackgroundColor #FFFFFF
   BorderColor #4A6FA5
@@ -166,31 +166,17 @@ Employee <|-- ResearchEmployee
 ResearchEmployee <|-- Lecturer
 
 ' Композиции
-University "1" *-- "1..*" Faculty : содержит
-Faculty "1" *-- "1..*" Institute : включает
+University "1" *-down- "1..*" Faculty : содержит
+Faculty "1" *-down- "1..*" Institute : включает
 
 ' Ассоциации и агрегация
-University "1" -- "0..*" Employee : трудоустроены
-University "1" o-- "0..*" Project : ведёт реестр
-University "1" o-- "0..*" Course : ведёт реестр
-Faculty "1" -- "0..1" Employee : декан >
-Institute "1..*" -- "1..*" ResearchEmployee : прикреплён >
-ResearchEmployee "0..*" -- "0..*" Project : участвует >
-(ResearchEmployee, Project) . ProjectAssignment
-Lecturer "0..*" -- "0..*" Course : ведёт >
-Project ..> "1" ProjectStatus : состояние
-
-note bottom of ProjectAssignment
-  Ассоциативный класс:
-  hours — часы участия
-  конкретного сотрудника
-  в конкретном проекте.
-end note
-
-note right of University
-  getEmployeeCount() —
-  производный атрибут:
-  размер списка employees.
-end note
+University "1" -down- "0..*" Employee : трудоустроены
+University "1" o-down- "0..*" Project : ведёт реестр
+University "1" o-down- "0..*" Course : ведёт реестр
+Faculty "1" -right- "0..1" Employee : декан
+Institute "1..*" -down- "1..*" ResearchEmployee : прикреплён >
+ResearchEmployee "1" -right- "0..*" ProjectAssignment : участия >
+Project "1" -down- "0..*" ProjectAssignment : исполнители >
+Lecturer "0..*" -down- "0..*" Course : ведёт >
 
 @enduml
