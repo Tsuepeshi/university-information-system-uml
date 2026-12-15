@@ -1,9 +1,17 @@
 @startuml state_diagram_project
-skinparam backgroundColor #FFFFFF
-skinparam shadowing false
-skinparam defaultFontName Arial
+' Диаграмма состояний объекта Project.
+' Состояния соответствуют перечислению ProjectStatus.
+' Переходы выполняются методами Project: start(), addAssignment(), complete().
 
 title Диаграмма состояний объекта Project (UC-02, UC-03, UC-04, UC-05)
+
+skinparam dpi 150
+skinparam defaultFontName "Segoe UI"
+skinparam shadowing false
+skinparam state {
+  BackgroundColor #EAF2FB
+  BorderColor #4A6FA5
+}
 
 hide empty description
 
@@ -21,6 +29,8 @@ note right of ACTIVE
   Пока проект активен, для него выполняются
   UC-04 «Назначить научного сотрудника на проект»
   и UC-05 «Завершить проект».
+  Нарушение порядка переходов приводит
+  к IllegalStateException.
 end note
 
 @enduml

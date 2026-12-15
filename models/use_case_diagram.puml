@@ -1,13 +1,24 @@
 @startuml use_case_diagram
-skinparam backgroundColor #FFFFFF
-skinparam shadowing false
-skinparam defaultFontName Arial
-skinparam usecaseFontSize 12
-skinparam actorFontSize 12
-skinparam packageStyle rectangle
-left to right direction
+' Диаграмма прецедентов — единственная система
+' «Университетская информационная система».
+' Акторы — представители научно-педагогического состава.
 
-title Университетская информационная система — диаграмма прецедентов
+title Диаграмма прецедентов — «Университетская информационная система»
+
+skinparam dpi 150
+skinparam defaultFontName "Segoe UI"
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #EAF2FB
+  BorderColor #4A6FA5
+  ArrowColor #4A6FA5
+}
+skinparam actor {
+  BackgroundColor #FDF2E3
+  BorderColor #B07D3C
+}
+left to right direction
 
 actor "Декан" as Dean
 actor "Научный сотрудник" as Researcher
@@ -27,24 +38,26 @@ rectangle "Университетская информационная сист�
   usecase "UC-11\nНазначить декана\nфакультета" as UC11
 }
 
-Dean --> UC01
-Dean --> UC02
-Dean --> UC03
-Dean --> UC04
-Dean --> UC05
-Dean --> UC06
-Dean --> UC07
-Dean --> UC08
-Dean --> UC09
-Dean --> UC10
-Dean --> UC11
+Dean -- UC01
+Dean -- UC02
+Dean -- UC03
+Dean -- UC04
+Dean -- UC05
+Dean -- UC06
+Dean -- UC07
+Dean -- UC08
+Dean -- UC09
+Dean -- UC10
+Dean -- UC11
 
-Researcher --> UC01
-Researcher --> UC04
-Researcher --> UC09
-Researcher --> UC10
-Lecturer --> UC01
-Lecturer --> UC09
-Lecturer --> UC10
+Researcher -- UC01
+Researcher -- UC04
+Researcher -- UC06
+Researcher -- UC09
+Researcher -- UC10
+
+Lecturer -- UC01
+Lecturer -- UC09
+Lecturer -- UC10
 
 @enduml

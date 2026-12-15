@@ -1,14 +1,21 @@
 @startuml sequence_diagram_assign_project
-skinparam backgroundColor #FFFFFF
+' Диаграмма последовательностей для прецедента UC-04
+' «Назначить научного сотрудника на проект».
+' Все сообщения — существующие методы классов диаграммы классов.
+
+title Прецедент UC-04 «Назначить научного сотрудника на проект» — диаграмма последовательностей
+
+skinparam dpi 150
+skinparam defaultFontName "Segoe UI"
 skinparam shadowing false
-skinparam defaultFontName Arial
 skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam ParticipantPadding 12
+skinparam BoxPadding 8
+hide footbox
 autonumber
 
-title Диаграмма последовательностей: UC-04 «Назначить научного сотрудника на проект»
-
 actor "Декан" as Dean
-boundary "Университетская\nинформационная система" as UI
 participant ":University" as Univ
 participant ":ResearchEmployee" as RE
 participant ":Project" as Proj
@@ -40,5 +47,16 @@ RE --> Univ : assignment: ProjectAssignment
 deactivate RE
 Univ --> Dean : assignment: ProjectAssignment
 deactivate Univ
+
+note over PA
+  Ассоциативный класс:
+  хранит hours — часы участия
+  сотрудника в проекте.
+end note
+
+note over Proj
+  Проект должен быть зарегистрирован
+  в University (createProject).
+end note
 
 @enduml

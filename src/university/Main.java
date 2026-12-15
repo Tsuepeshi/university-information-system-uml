@@ -94,6 +94,8 @@ public class Main {
                     + " (" + lecturer.getRole() + ")");
         }
         System.out.println("Курсов у преподавателя " + dean.getName() + ": " + dean.getCourses().size());
+        System.out.println("Недельная нагрузка преподавателя " + dean.getName() + ": "
+                + dean.getWeeklyLoad() + " ч./нед.");
 
         project.complete();
         System.out.println("\n=== 5. Завершение проекта ===");

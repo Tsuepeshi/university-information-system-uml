@@ -1,14 +1,21 @@
 @startuml sequence_diagram_assign_course
-skinparam backgroundColor #FFFFFF
+' Диаграмма последовательностей для прецедента UC-08
+' «Назначить преподавателя на курс».
+' Все сообщения — существующие методы классов диаграммы классов.
+
+title Прецедент UC-08 «Назначить преподавателя на курс» — диаграмма последовательностей
+
+skinparam dpi 150
+skinparam defaultFontName "Segoe UI"
 skinparam shadowing false
-skinparam defaultFontName Arial
 skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam ParticipantPadding 12
+skinparam BoxPadding 8
+hide footbox
 autonumber
 
-title Диаграмма последовательностей: UC-08 «Назначить преподавателя на курс»
-
 actor "Декан" as Dean
-boundary "Университетская\nинформационная система" as UI
 participant ":University" as Univ
 participant ":Lecturer" as Lec
 participant ":Course" as Course
@@ -35,5 +42,11 @@ Lec --> Univ : void
 deactivate Lec
 Univ --> Dean : void
 deactivate Univ
+
+note over Course
+  Связь Lecturer — Course
+  двусторонняя: lecturer.courses
+  и course.lecturers синхронизированы.
+end note
 
 @enduml

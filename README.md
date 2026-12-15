@@ -1,197 +1,152 @@
-# Университетская информационная система — UML-моделирование (лабораторная работа № 10)
+# Университетская информационная система
 
-**Выполнил:** Моторко А. А., группа 9.2  
-**Дисциплина:** Проектирование информационных систем  
-**Тема:** UML-моделирование системы «Университетская информационная система»
+UML-модель и объектно-ориентированная реализация учебной системы **«Университетская информационная система»** на Java: факультеты и кафедры, сотрудники (научные, административные, преподаватели), проекты с часами участия и учебные курсы.
 
-## Цель работы
+Лабораторная работа №10 «UML-моделирование» по дисциплине «Проектирование информационных систем» (ВГУ, ФКН).  
+Выполнил: **Моторко А. А., группа 9.2**.
 
-Построить модель университетской информационной системы: выполнить текстовый анализ предметной области, выделить классы, атрибуты, отношения и методы, сгенерировать и выполнить объектно-ориентированный код на Java, а затем представить согласованную совокупность UML-диаграмм.
+![Компиляция и выполнение программы](screenshots/run-demo.png)
 
-## Состав репозитория
+## Содержание
 
-```
-.
-├── README.md
-├── run-demo.cmd                  # сборка и демонстрационный запуск (Windows)
-├── run-demo.sh                   # сборка и демонстрационный запуск (Linux/macOS)
-├── src/university/               # исходный код на Java
-│   ├── Employee.java             # абстрактный сотрудник
-│   ├── AdministrativeEmployee.java
-│   ├── ResearchEmployee.java     # научный сотрудник
-│   ├── Lecturer.java             # преподаватель (наследник научного сотрудника)
-│   ├── University.java
-│   ├── Faculty.java
-│   ├── Institute.java            # кафедра
-│   ├── Project.java
-│   ├── ProjectStatus.java
-│   ├── ProjectAssignment.java    # ассоциативный класс «участие в проекте», часы
-│   ├── Course.java
-│   └── Main.java                 # консольное меню и демонстрационный сценарий
-├── models/                       # исходные UML-модели PlantUML (.puml)
-│   ├── class_diagram.puml
-│   ├── use_case_diagram.puml
-│   ├── sequence_diagram_assign_project.puml
-│   ├── sequence_diagram_assign_course.puml
-│   ├── state_diagram_project.puml
-│   └── activity_diagram_assign_project.puml
-├── diagrams/                     # отрендеренные UML-диаграммы (PNG)
-├── screenshots/run-demo.png      # скриншот компиляции и выполнения
-├── docs/console-output.txt       # текстовый вывод демонстрационного запуска
-└── tools/verify_model.py         # проверка соответствия диаграммы классов коду
-```
+- [Модель](#модель)
+- [Сравнение моделей](#сравнение-моделей)
+- [Текстовый анализ](#текстовый-анализ)
+- [Прецеденты и поведенческие диаграммы](#прецеденты-и-поведенческие-диаграммы)
+- [Реализация](#реализация)
+- [Сборка и запуск](#сборка-и-запуск)
+- [Проверка качества](#проверка-качества)
+- [Структура проекта](#структура-проекта)
+- [Инструменты моделирования](#инструменты-моделирования)
 
-> Моделирование выполнено в PlantUML — альтернативном средстве UML-моделирования, разрешённом заданием. Исходные модели хранятся в текстовом формате `.puml` и могут быть открыты/импортированы в Visual Paradigm или иной UML-инструмент; готовые изображения диаграмм лежат в каталоге `diagrams/`.
+## Модель
 
-## 1. Текстовый анализ предметной области
+Исходная диаграмма классов, построенная по текстовому анализу задания (шаги 1–4):
 
-### Шаг 1. Классы (существительные-кандидаты)
+[![Исходная диаграмма классов](diagrams/class_diagram_model.png)](diagrams/class_diagram_model.svg)
 
-`University` (университет), `Faculty` (факультет), `Institute` (кафедра), `Employee` (сотрудник), `ResearchEmployee` (научный сотрудник), `AdministrativeEmployee` (административный персонал), `Lecturer` (преподаватель), `Project` (проект), `Course` (курс), `ProjectAssignment` (участие научного сотрудника в проекте — ассоциативный класс для учёта часов).
+После генерации кода и обратного инжиниринга (шаг 7) получена [диаграмма по коду](diagrams/class_diagram_code.png): она показывает все члены классов, включая конструкторы и служебные методы.
 
-### Шаг 2. Атрибуты классов
-
-| Класс | Атрибуты |
+| Артефакт | Файлы |
 |---|---|
-| University | `name`, `employeeCount` (вычисляется как размер `employees`) |
-| Faculty | `name` |
-| Institute | `name`, `address` |
-| Employee | `socialSecurityNumber`, `name`, `email` |
-| ResearchEmployee | `researchArea` |
-| Lecturer | (наследует атрибуты `ResearchEmployee`, добавляет связь с курсами) |
-| Project | `name`, `startDate`, `endDate`, `status` |
-| Course | `courseId`, `name`, `weeklyDuration` |
-| ProjectAssignment | `hours` |
+| Исходная диаграмма классов (шаги 1–4) | [PNG](diagrams/class_diagram_model.png) · [SVG](diagrams/class_diagram_model.svg) · [PlantUML](models/class_diagram_model.puml) |
+| Диаграмма классов после реинжиниринга (шаг 7) | [PNG](diagrams/class_diagram_code.png) · [SVG](diagrams/class_diagram_code.svg) · [PlantUML](models/class_diagram_code.puml) |
+| Сравнение моделей | [docs/model-comparison.md](docs/model-comparison.md) |
+| Диаграмма прецедентов | [PNG](diagrams/use_case_diagram.png) · [SVG](diagrams/use_case_diagram.svg) · [PlantUML](models/use_case_diagram.puml) |
+| Диаграмма последовательностей (UC-04) | [PNG](diagrams/sequence_diagram_assign_project.png) · [SVG](diagrams/sequence_diagram_assign_project.svg) · [PlantUML](models/sequence_diagram_assign_project.puml) |
+| Диаграмма последовательностей (UC-08) | [PNG](diagrams/sequence_diagram_assign_course.png) · [SVG](diagrams/sequence_diagram_assign_course.svg) · [PlantUML](models/sequence_diagram_assign_course.puml) |
+| Диаграмма состояний (UC-02…UC-05) | [PNG](diagrams/state_diagram_project.png) · [SVG](diagrams/state_diagram_project.svg) · [PlantUML](models/state_diagram_project.puml) |
+| Диаграмма активностей (UC-04) | [PNG](diagrams/activity_diagram_assign_project.png) · [SVG](diagrams/activity_diagram_assign_project.svg) · [PlantUML](models/activity_diagram_assign_project.puml) |
 
-### Шаг 3. Отношения
+Ключевые решения модели:
 
-| № | Описание из задания | Отношение UML |
-|---|---|---|
-| 1 | «Университет состоит из множества факультетов, которые разделены на кафедры» | **Композиция**: `University 1 ◆— 1..* Faculty`, `Faculty 1 ◆— 1..* Institute` |
-| 2 | «Руководителем каждого факультета является декан, который является сотрудником университета» | **Ассоциация** `Faculty 1 — 0..1 Employee` с ролью `декан` |
-| 3 | «Каждый научный сотрудник прикреплён по крайней мере к одной из кафедр» | **Ассоциация** `ResearchEmployee 1..* — 1..* Institute` |
-| 4 | «Каждый научный сотрудник может быть вовлечён в проекты на определённое количество часов» | **Ассоциация** `ResearchEmployee 0..* — 0..* Project` с **ассоциативным классом** `ProjectAssignment` (атрибут `hours`) |
-| 5 | «Некоторые научные сотрудники могут вести учебные курсы, тогда они называются преподавателями» | **Обобщение**: `ResearchEmployee ◁— Lecturer`; связь `Lecturer 0..* — 0..* Course` |
-| — | Различие научного и административного персонала | **Обобщение**: `Employee ◁— ResearchEmployee`, `Employee ◁— AdministrativeEmployee`; `University 1 ◆— 1..* Employee` |
+- **Обобщение**: `Employee` ← `AdministrativeEmployee`, `ResearchEmployee`; `ResearchEmployee` ← `Lecturer`.
+- **Композиция**: `University` ◆— `Faculty` ◆— `Institute` (части не существуют вне целого).
+- **Ассоциации**: `Faculty` — `Employee` (роль `декан`), `ResearchEmployee` — `Institute` (прикреплён к `1..*` кафедрам), `Lecturer` — `Course` (ведёт).
+- **Ассоциативный класс** `ProjectAssignment` хранит `hours` для пары «научный сотрудник — проект».
+- **Агрегация**: `University` ◇— `Project`, `University` ◇— `Course` (реестры).
+- **Производный атрибут** `University.getEmployeeCount()` вычисляется как размер списка сотрудников.
 
-### Шаг 4. Методы классов
+## Сравнение моделей
 
-Основные методы (полный список — на диаграмме классов и в исходном коде):
+Исходная модель и модель, восстановленная по коду, совпадают по классам, атрибутам, отношениям и кратностям. На диаграмме по коду дополнительно видны конструкторы и `toString()` — детали реализации, а не новые элементы предметной модели. Поэлементная таблица: [docs/model-comparison.md](docs/model-comparison.md).
 
-- `University`: `addFaculty`, `hireEmployee`, `assignDean`, `createProject`, `createCourse`, `assignResearchToProject`, `assignLecturerToCourse`, `getEmployeeBySsn`, `getLecturerBySsn`, `getResearchEmployeesByInstitute` и др.
-- `Faculty`: `setDean`, `getDean`, `addInstitute`, `findInstituteByName`.
-- `Institute`: `addResearchEmployee`, `getResearchEmployees`.
-- `ResearchEmployee`: `attachToInstitute`, `assignToProject`, `getTotalProjectHours`.
-- `Lecturer`: `assignCourse`, `getCourses`.
-- `Project`: `start`, `complete`, `addAssignment`, `getTotalHours`.
-- `Course`: `addLecturer`, `getLecturers`.
-- `ProjectAssignment`: `getHours`, `setHours`.
+## Текстовый анализ
 
-### Шаг 5–7. Генерация кода, компиляция, обратный инжиниринг
+Шаги 1–4 (классы, атрибуты, отношения, методы) — в [docs/analysis.md](docs/analysis.md).
 
-Код написан на Java (12 классов и 1 перечисление) в каталоге `src/university/`. Демонстрационный и интерактивный режимы реализованы в `Main.java` (ввод/вывод через `Scanner`/`System.out`).
+Кратко: существительные разделены на классы (`University`, `Faculty`, `Institute`, `Employee`, `AdministrativeEmployee`, `ResearchEmployee`, `Lecturer`, `Project`, `ProjectAssignment`, `Course`) и атрибуты (`name`, `address`, `socialSecurityNumber`, `email`, `researchArea`, `hours`, `startDate`, `endDate`, `courseId`, `weeklyDuration`). Индикаторы обобщения из текста («существует различие между научным и административным персоналом», «тогда они называются преподавателями») превращены в иерархию наследования.
 
-Сборка и запуск:
+## Прецеденты и поведенческие диаграммы
 
-```bash
+Единственная моделируемая система — **«Университетская информационная система»**. Диаграмма прецедентов описывает 11 прецедентов (UC-01…UC-11) и трёх акторов научно-педагогического состава: декан, научный сотрудник, преподаватель.
+
+| Прецедент | Поведенческая диаграмма |
+|---|---|
+| UC-04 «Назначить научного сотрудника на проект» | последовательностей — [sequence_diagram_assign_project.puml](models/sequence_diagram_assign_project.puml), активностей — [activity_diagram_assign_project.puml](models/activity_diagram_assign_project.puml) |
+| UC-08 «Назначить преподавателя на курс» | последовательностей — [sequence_diagram_assign_course.puml](models/sequence_diagram_assign_course.puml) |
+| UC-02, UC-03, UC-04, UC-05 (жизненный цикл проекта) | состояний — [state_diagram_project.puml](models/state_diagram_project.puml) |
+
+Все участники диаграмм последовательностей — объекты классов модели, все сообщения — существующие методы (`University.assignResearchToProject` → `ResearchEmployee.assignToProject` → конструктор `ProjectAssignment` → `Project.addAssignment`; `University.assignLecturerToCourse` → `Lecturer.assignCourse` → `Course.addLecturer`). Полная таблица трассировки «прецедент → методы → диаграмма»: [docs/use-cases.md](docs/use-cases.md).
+
+## Реализация
+
+- Java 17+ (проверено на JDK 23), без внешних runtime-зависимостей.
+- `src/university` — 10 классов предметной модели + перечисление `ProjectStatus`;
+- `Main` — консольное приложение (демо-сценарий и интерактивное меню);
+- `UniversitySelfTest` — 20 проверок инвариантов и сценариев без внешних библиотек.
+
+![Выполнение программы](screenshots/run-demo.png)
+
+Скриншот снят с консольного вывода сборки и запуска; текстовый лог — [docs/console-output.txt](docs/console-output.txt).
+
+## Сборка и запуск
+
+Требования: JDK 17+ (проверено на JDK 23). Maven не требуется.
+
+```powershell
 javac -encoding UTF-8 -d out src/university/*.java
 java -Dfile.encoding=UTF-8 -cp out university.Main --demo
 ```
 
-Для Windows достаточно запустить `run-demo.cmd`.
+Или через скрипты:
 
-**Обратный инжиниринг.** Диаграмма классов `models/class_diagram.puml` синхронизирована с исходным кодом: все классы, перечисления, поля, конструкторы и методы перенесены из кода. Проверка выполняется скриптом:
-
-```bash
-python tools/verify_model.py
+```powershell
+.\scripts\build.cmd
+.\scripts\run.cmd                # демонстрационный сценарий
+.\scripts\run.cmd -Interactive   # интерактивное меню
 ```
 
-Скрипт извлекает из `src/university/*.java` все классы и методы и сверяет их наличие на диаграмме классов. Результат: `Диаграмма классов полностью соответствует исходному коду.`
+Быстрый запуск одной командой: `run-demo.cmd` (Windows) или `run-demo.sh` (Linux/macOS).
 
-Скриншот компиляции и выполнения: [`screenshots/run-demo.png`](screenshots/run-demo.png).
+## Проверка качества
 
-## 2. UML-диаграммы
-
-### Диаграмма классов
-
-![Диаграмма классов](diagrams/class_diagram.png)
-
-Исходник: [`models/class_diagram.puml`](models/class_diagram.puml)
-
-### Диаграмма прецедентов (Use Case Diagram)
-
-Единственная моделируемая система — **«Университетская информационная система»**. Акторы — представители научно-педагогического состава: декан, научный сотрудник, преподаватель.
-
-![Диаграмма прецедентов](diagrams/use_case_diagram.png)
-
-Исходник: [`models/use_case_diagram.puml`](models/use_case_diagram.puml)
-
-| Прецедент | Реализация в коде |
-|---|---|
-| UC-01 Просмотреть структуру университета | `University.getFaculties()`, `Faculty.getInstitutes()`, `Institute.getResearchEmployees()` |
-| UC-02 Создать проект | `University.createProject(...)`, конструктор `Project` |
-| UC-03 Запустить проект | `Project.start()` |
-| UC-04 Назначить научного сотрудника на проект | `University.assignResearchToProject(...)`, `ResearchEmployee.assignToProject(...)`, `Project.addAssignment(...)` |
-| UC-05 Завершить проект | `Project.complete()` |
-| UC-06 Прикрепить научного сотрудника к кафедре | `ResearchEmployee.attachToInstitute(...)`, `Institute.addResearchEmployee(...)` |
-| UC-07 Создать учебный курс | `University.createCourse(...)`, конструктор `Course` |
-| UC-08 Назначить преподавателя на курс | `University.assignLecturerToCourse(...)`, `Lecturer.assignCourse(...)`, `Course.addLecturer(...)` |
-| UC-09 Просмотреть нагрузку преподавателя | `Lecturer.getCourses()`, `ResearchEmployee.getTotalProjectHours()` |
-| UC-10 Найти сотрудника по социальному коду | `University.getEmployeeBySsn(...)` |
-| UC-11 Назначить декана факультета | `University.assignDean(...)`, `Faculty.setDean(...)` |
-
-### Диаграмма последовательностей — UC-04 «Назначить научного сотрудника на проект»
-
-Объекты диаграммы соответствуют классам диаграммы классов, сообщения — существующим методам этих классов.
-
-![Диаграмма последовательностей UC-04](diagrams/sequence_diagram_assign_project.png)
-
-Исходник: [`models/sequence_diagram_assign_project.puml`](models/sequence_diagram_assign_project.puml)
-
-### Диаграмма последовательностей — UC-08 «Назначить преподавателя на курс»
-
-![Диаграмма последовательностей UC-08](diagrams/sequence_diagram_assign_course.png)
-
-Исходник: [`models/sequence_diagram_assign_course.puml`](models/sequence_diagram_assign_course.puml)
-
-### Диаграмма состояний — жизненный цикл проекта (UC-02, UC-03, UC-04, UC-05)
-
-Состояния соответствуют перечислению `ProjectStatus`; переходы выполняются методами `Project.start()`, `Project.addAssignment()` и `Project.complete()`.
-
-![Диаграмма состояний проекта](diagrams/state_diagram_project.png)
-
-Исходник: [`models/state_diagram_project.puml`](models/state_diagram_project.puml)
-
-### Диаграмма активностей — UC-04 «Назначить научного сотрудника на проект»
-
-![Диаграмма активностей UC-04](diagrams/activity_diagram_assign_project.png)
-
-Исходник: [`models/activity_diagram_assign_project.puml`](models/activity_diagram_assign_project.puml)
-
-## 3. Результаты выполнения
-
-Программа компилируется без ошибок и в демонстрационном режиме формирует университетскую структуру, принимает сотрудников, назначает декана, прикрепляет научных сотрудников к кафедрам, создаёт и запускает проект, назначает исполнителей с указанием часов, создаёт курс и назначает преподавателя, после чего выводит состояние системы и завершает проект.
-
-Фрагмент вывода:
-
-```
-=== 1. Структура университета ===
-Университет: Воронежский государственный университет
-  Факультет «Факультет компьютерных наук», декан: Смирнова Анна Дмитриевна, кафедр: 1
-      Кафедра «Кафедра программирования и информационных технологий», ...
-...
-Общее число сотрудников: 4
-...
-Суммарные часы проекта: 180
-...
-Статус проекта после complete(): COMPLETED
+```powershell
+.\scripts\test.cmd
 ```
 
-Полный вывод — в [`docs/console-output.txt`](docs/console-output.txt), скриншот — в [`screenshots/run-demo.png`](screenshots/run-demo.png).
+Скрипт компилирует код, запускает `UniversitySelfTest` и проверяет соответствие диаграммы классов коду:
 
-## 4. Соответствие диаграмм друг другу
+```
+Compilation OK: 13 source files, output: out\
+=== Java self-test ===
+Пройдено проверок: 20, ошибок: 0
 
-- Все поведенческие диаграммы привязаны к прецедентам UC-04, UC-08, UC-02–UC-05.
-- Объекты на диаграммах последовательностей (`:University`, `:ResearchEmployee`, `:Project`, `:ProjectAssignment`, `:Lecturer`, `:Course`) — классы диаграммы классов.
-- Сообщения на диаграммах последовательностей — вызовы методов, объявленных в соответствующих Java-классах.
-- Атрибуты и методы на диаграмме классов совпадают с исходным кодом (подтверждено `tools/verify_model.py`).
+=== Model consistency check ===
+Проверено классов и перечислений: 11
+...
+Диаграмма классов полностью соответствует исходному коду.
+```
+
+Скрипт `tools/verify_model.py` извлекает из Java-исходников классы и методы и сверяет их с `models/class_diagram_code.puml` (результат обратного инжиниринга).
+
+## Структура проекта
+
+```text
+university-information-system-uml/
+├── README.md
+├── run-demo.cmd / run-demo.sh          # сборка + демо-запуск
+├── docs/
+│   ├── analysis.md                     # шаги 1–4: классы, атрибуты, отношения, методы
+│   ├── model-comparison.md             # исходная модель vs реинжиниринг
+│   ├── use-cases.md                    # прецеденты, потоки, трассировка сообщений
+│   └── console-output.txt              # лог выполнения демо-сценария
+├── models/                             # исходные UML-модели PlantUML (*.puml)
+├── diagrams/                           # отрендеренные диаграммы (PNG + SVG)
+├── screenshots/run-demo.png            # скриншот сборки и выполнения
+├── scripts/                            # build / run / test / render-diagrams (.ps1 + .cmd)
+├── src/university/                     # исходный код Java
+└── tools/verify_model.py               # проверка соответствия диаграммы классов коду
+```
+
+## Инструменты моделирования
+
+Модели хранятся в текстовом формате **PlantUML** (`models/*.puml`) и перегенерируются одной командой, поэтому диаграммы версионируются вместе с кодом:
+
+```powershell
+.\scripts\render-diagrams.cmd
+```
+
+Скрипт использует `tools/plantuml.jar`; если его нет — скачает PlantUML 1.2024.7 автоматически. Готовые PNG и SVG уже лежат в репозитории `diagrams/`.
+
+> В задании допускается любое средство UML-моделирования и реинжиниринга; Visual Paradigm на машине не установлен, поэтому использован PlantUML, а обратный инжиниринг подтверждён скриптом `tools/verify_model.py` и сравнительной таблицей [docs/model-comparison.md](docs/model-comparison.md).

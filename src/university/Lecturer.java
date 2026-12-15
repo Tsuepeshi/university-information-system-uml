@@ -28,6 +28,14 @@ public class Lecturer extends ResearchEmployee {
         return Collections.unmodifiableList(courses);
     }
 
+    public int getWeeklyLoad() {
+        int total = 0;
+        for (Course course : courses) {
+            total += course.getWeeklyDuration();
+        }
+        return total;
+    }
+
     @Override
     public String getRole() {
         return "Преподаватель";

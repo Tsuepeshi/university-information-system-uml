@@ -1,9 +1,18 @@
 @startuml activity_diagram_assign_project
-skinparam backgroundColor #FFFFFF
-skinparam shadowing false
-skinparam defaultFontName Arial
+' Диаграмма активностей для прецедента UC-04
+' «Назначить научного сотрудника на проект».
 
-title Диаграмма активностей: UC-04 «Назначить научного сотрудника на проект»
+title Прецедент UC-04 «Назначить научного сотрудника на проект» — диаграмма активностей
+
+skinparam dpi 150
+skinparam defaultFontName "Segoe UI"
+skinparam shadowing false
+skinparam activity {
+  BackgroundColor #EAF2FB
+  BorderColor #4A6FA5
+  DiamondBackgroundColor #FFF8DC
+  DiamondBorderColor #C9B458
+}
 
 |Декан|
 start

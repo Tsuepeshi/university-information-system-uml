@@ -1,7 +1,7 @@
 """Проверка соответствия диаграммы классов (PlantUML) исходному Java-коду.
 
 Скрипт извлекает из src/university/*.java классы, перечисления и объявления методов
-и проверяет, что каждый класс и каждый метод присутствуют в models/class_diagram.puml.
+и проверяет, что каждый класс и каждый метод присутствуют в models/class_diagram_code.puml.
 Это подтверждает результат обратного инжиниринга: диаграмма классов соответствует коду.
 """
 from pathlib import Path
@@ -10,7 +10,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src" / "university"
-PUML = (ROOT / "models" / "class_diagram.puml").read_text(encoding="utf-8")
+PUML = (ROOT / "models" / "class_diagram_code.puml").read_text(encoding="utf-8")
 
 METHOD_RE = re.compile(
     r"^\s*(?:public|protected|private)\s+(?:static\s+)?(?:abstract\s+)?(?:<[^>]+>\s+)?"
@@ -27,8 +27,8 @@ for java in sorted(SRC.glob("*.java")):
     if not type_match:
         continue
     kind, cls = type_match.groups()
-    if cls == "Main":
-        continue  # консольная точка входа не входит в предметную модель
+    if cls in {"Main", "UniversitySelfTest"}:
+        continue  # консольная точка входа и самотест не входят в предметную модель
     methods = []
     for m in METHOD_RE.finditer(text):
         name = m.group(1)
