@@ -12,8 +12,8 @@ skinparam classAttributeIconSize 0
 skinparam classFontStyle bold
 skinparam shadowing false
 skinparam linetype polyline
-skinparam nodesep 40
-skinparam ranksep 60
+skinparam nodesep 16
+skinparam ranksep 28
 skinparam class {
   BackgroundColor #FFFFFF
   BorderColor #4A6FA5
@@ -23,7 +23,6 @@ skinparam note {
   BackgroundColor #FFF8DC
   BorderColor #C9B458
 }
-left to right direction
 
 package "university" {
 
@@ -31,7 +30,7 @@ package "university" {
     - socialSecurityNumber : String
     - name : String
     - email : String
-    # Employee(socialSecurityNumber : String, name : String, email : String)
+    # Employee(socialSecurityNumber : String,\nname : String, email : String)
     + getSocialSecurityNumber() : String
     + getName() : String
     + getEmail() : String
@@ -41,7 +40,7 @@ package "university" {
   }
 
   class AdministrativeEmployee {
-    + AdministrativeEmployee(socialSecurityNumber : String, name : String, email : String)
+    + AdministrativeEmployee(socialSecurityNumber : String,\nname : String, email : String)
     + getRole() : String
   }
 
@@ -49,12 +48,12 @@ package "university" {
     - researchArea : String
     - institutes : List<Institute>
     - assignments : List<ProjectAssignment>
-    + ResearchEmployee(socialSecurityNumber : String, name : String, email : String, researchArea : String)
+    + ResearchEmployee(socialSecurityNumber : String, name : String,\nemail : String, researchArea : String)
     + getResearchArea() : String
     + setResearchArea(researchArea : String) : void
     + attachToInstitute(institute : Institute) : void
     + getInstitutes() : List<Institute>
-    + assignToProject(project : Project, hours : int) : ProjectAssignment
+    + assignToProject(project : Project,\nhours : int) : ProjectAssignment
     + getAssignments() : List<ProjectAssignment>
     + getTotalProjectHours() : int
     + getRole() : String
@@ -62,7 +61,7 @@ package "university" {
 
   class Lecturer {
     - courses : List<Course>
-    + Lecturer(socialSecurityNumber : String, name : String, email : String, researchArea : String)
+    + Lecturer(socialSecurityNumber : String, name : String,\nemail : String, researchArea : String)
     + assignCourse(course : Course) : void
     + getCourses() : List<Course>
     + getWeeklyLoad() : int
@@ -86,15 +85,15 @@ package "university" {
     + getEmployeeByName(name : String) : Employee
     + getLecturerBySsn(socialSecurityNumber : String) : Lecturer
     + getEmployeeCount() : int
-    + assignDean(faculty : Faculty, employee : Employee) : void
-    + createProject(name : String, startDate : LocalDate, endDate : LocalDate) : Project
+    + assignDean(faculty : Faculty,\nemployee : Employee) : void
+    + createProject(name : String, startDate : LocalDate,\nendDate : LocalDate) : Project
     + getProjects() : List<Project>
     + findProjectByName(name : String) : Project
-    + assignResearchToProject(employee : ResearchEmployee, project : Project, hours : int) : ProjectAssignment
-    + createCourse(courseId : String, name : String, weeklyDuration : int) : Course
+    + assignResearchToProject(employee : ResearchEmployee,\nproject : Project, hours : int) : ProjectAssignment
+    + createCourse(courseId : String, name : String,\nweeklyDuration : int) : Course
     + getCourses() : List<Course>
     + findCourseById(courseId : String) : Course
-    + assignLecturerToCourse(lecturer : Lecturer, course : Course) : void
+    + assignLecturerToCourse(lecturer : Lecturer,\ncourse : Course) : void
     + getResearchEmployeesByInstitute(institute : Institute) : List<ResearchEmployee>
   }
 
@@ -106,7 +105,7 @@ package "university" {
     + getName() : String
     + setDean(employee : Employee) : void
     + getDean() : Employee
-    + addInstitute(name : String, address : String) : Institute
+    + addInstitute(name : String,\naddress : String) : Institute
     + getInstitutes() : List<Institute>
     + findInstituteByName(name : String) : Institute
     + toString() : String
@@ -117,7 +116,7 @@ package "university" {
     - address : String
     - faculty : Faculty
     - researchEmployees : List<ResearchEmployee>
-    + Institute(name : String, address : String, faculty : Faculty)
+    + Institute(name : String, address : String,\nfaculty : Faculty)
     + getName() : String
     + getAddress() : String
     + getFaculty() : Faculty
@@ -132,7 +131,7 @@ package "university" {
     - endDate : LocalDate
     - status : ProjectStatus
     - assignments : List<ProjectAssignment>
-    + Project(name : String, startDate : LocalDate, endDate : LocalDate)
+    + Project(name : String, startDate : LocalDate,\nendDate : LocalDate)
     + getName() : String
     + getStartDate() : LocalDate
     + getEndDate() : LocalDate
@@ -149,7 +148,7 @@ package "university" {
     - researchEmployee : ResearchEmployee
     - project : Project
     - hours : int
-    + ProjectAssignment(researchEmployee : ResearchEmployee, project : Project, hours : int)
+    + ProjectAssignment(researchEmployee : ResearchEmployee,\nproject : Project, hours : int)
     + getResearchEmployee() : ResearchEmployee
     + getProject() : Project
     + getHours() : int
@@ -162,7 +161,7 @@ package "university" {
     - name : String
     - weeklyDuration : int
     - lecturers : List<Lecturer>
-    + Course(courseId : String, name : String, weeklyDuration : int)
+    + Course(courseId : String, name : String,\nweeklyDuration : int)
     + getCourseId() : String
     + getName() : String
     + getWeeklyDuration() : int

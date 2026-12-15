@@ -10,8 +10,8 @@ skinparam defaultFontName "Segoe UI"
 skinparam shadowing false
 skinparam sequenceMessageAlign center
 skinparam responseMessageBelowArrow true
-skinparam ParticipantPadding 12
-skinparam BoxPadding 8
+skinparam ParticipantPadding 8
+skinparam BoxPadding 5
 hide footbox
 autonumber
 
@@ -30,7 +30,7 @@ activate Univ
 Univ --> Dean : course: Course
 deactivate Univ
 
-Dean -> Univ : assignLecturerToCourse(lecturer, course)
+Dean -> Univ : assignLecturerToCourse(\nlecturer, course)
 activate Univ
 Univ -> Lec : assignCourse(course)
 activate Lec

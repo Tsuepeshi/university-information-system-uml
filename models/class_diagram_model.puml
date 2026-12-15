@@ -11,8 +11,8 @@ skinparam classAttributeIconSize 0
 skinparam classFontStyle bold
 skinparam shadowing false
 skinparam linetype polyline
-skinparam nodesep 45
-skinparam ranksep 70
+skinparam nodesep 16
+skinparam ranksep 28
 skinparam class {
   BackgroundColor #FFFFFF
   BorderColor #4A6FA5
@@ -22,7 +22,6 @@ skinparam note {
   BackgroundColor #FFF8DC
   BorderColor #C9B458
 }
-left to right direction
 
 package "university" {
 
@@ -49,7 +48,7 @@ package "university" {
     + setResearchArea(researchArea : String) : void
     + attachToInstitute(institute : Institute) : void
     + getInstitutes() : List<Institute>
-    + assignToProject(project : Project, hours : int) : ProjectAssignment
+    + assignToProject(project : Project,\nhours : int) : ProjectAssignment
     + getAssignments() : List<ProjectAssignment>
     + getTotalProjectHours() : int
     + getRole() : String
@@ -79,15 +78,15 @@ package "university" {
     + getEmployeeByName(name : String) : Employee
     + getLecturerBySsn(socialSecurityNumber : String) : Lecturer
     + getEmployeeCount() : int
-    + assignDean(faculty : Faculty, employee : Employee) : void
-    + createProject(name : String, startDate : LocalDate, endDate : LocalDate) : Project
+    + assignDean(faculty : Faculty,\nemployee : Employee) : void
+    + createProject(name : String, startDate : LocalDate,\nendDate : LocalDate) : Project
     + getProjects() : List<Project>
     + findProjectByName(name : String) : Project
-    + assignResearchToProject(employee : ResearchEmployee, project : Project, hours : int) : ProjectAssignment
-    + createCourse(courseId : String, name : String, weeklyDuration : int) : Course
+    + assignResearchToProject(employee : ResearchEmployee,\nproject : Project, hours : int) : ProjectAssignment
+    + createCourse(courseId : String, name : String,\nweeklyDuration : int) : Course
     + getCourses() : List<Course>
     + findCourseById(courseId : String) : Course
-    + assignLecturerToCourse(lecturer : Lecturer, course : Course) : void
+    + assignLecturerToCourse(lecturer : Lecturer,\ncourse : Course) : void
     + getResearchEmployeesByInstitute(institute : Institute) : List<ResearchEmployee>
   }
 
@@ -98,7 +97,7 @@ package "university" {
     + getName() : String
     + setDean(employee : Employee) : void
     + getDean() : Employee
-    + addInstitute(name : String, address : String) : Institute
+    + addInstitute(name : String,\naddress : String) : Institute
     + getInstitutes() : List<Institute>
     + findInstituteByName(name : String) : Institute
   }

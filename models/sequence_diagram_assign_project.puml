@@ -10,8 +10,8 @@ skinparam defaultFontName "Segoe UI"
 skinparam shadowing false
 skinparam sequenceMessageAlign center
 skinparam responseMessageBelowArrow true
-skinparam ParticipantPadding 12
-skinparam BoxPadding 8
+skinparam ParticipantPadding 8
+skinparam BoxPadding 5
 hide footbox
 autonumber
 
@@ -31,11 +31,11 @@ activate Univ
 Univ --> Dean : project: Project
 deactivate Univ
 
-Dean -> Univ : assignResearchToProject(researcher, project, hours)
+Dean -> Univ : assignResearchToProject(\nresearcher, project, hours)
 activate Univ
 Univ -> RE : assignToProject(project, hours)
 activate RE
-RE -> PA : <<create>> ProjectAssignment(researcher, project, hours)
+RE -> PA : <<create>>\nProjectAssignment(researcher,\nproject, hours)
 activate PA
 PA --> RE : assignment
 deactivate PA
