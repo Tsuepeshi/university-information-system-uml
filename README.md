@@ -151,4 +151,3 @@ university-information-system-uml/
 
 Скрипт использует `tools/plantuml.jar`; если его нет — скачает PlantUML 1.2024.7 автоматически. Готовые PNG и SVG уже лежат в репозитории `diagrams/`.
 
-> В задании допускается любое средство UML-моделирования и реинжиниринга; Visual Paradigm на машине не установлен, поэтому использован PlantUML, а обратный инжиниринг подтверждён скриптом `tools/verify_model.py` и сравнительной таблицей [docs/model-comparison.md](docs/model-comparison.md).
